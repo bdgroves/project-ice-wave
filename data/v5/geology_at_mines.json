@@ -4293,5 +4293,180 @@
 "label": "Mv(wpr)",
 "desc": "Miocene Columbia River Basalt Group, Wanapum Basalt",
 "quad": "Compiled"
+},
+"12667": {
+"label": "OCcb(l)",
+"desc": "Paleozoic metasedimentary rocks",
+"quad": "Compiled"
+},
+"13175": {
+"label": "EPAia(b)",
+"desc": "Tertiary intrusive rocks",
+"quad": "Compiled"
+},
+"13181": {
+"label": "Qfg",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13208": {
+"label": "Qgo(s)",
+"desc": "Pleistocene continental glacial drift",
+"quad": "Compiled"
+},
+"13243": {
+"label": "Qgt",
+"desc": "Pleistocene continental glacial till",
+"quad": "Compiled"
+},
+"13260": {
+"label": "Qglf",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13262": {
+"label": "Qad",
+"desc": "Pleistocene alpine glacial drift",
+"quad": "Compiled"
+},
+"13263": {
+"label": "Qls",
+"desc": "Quaternary mass-wasting deposits",
+"quad": "Compiled"
+},
+"13264": {
+"label": "Qls",
+"desc": "Quaternary mass-wasting deposits",
+"quad": "Compiled"
+},
+"13305": {
+"label": "Qgo",
+"desc": "Pleistocene continental glacial drift",
+"quad": "Compiled"
+},
+"13304": {
+"label": "Mv(gN2)",
+"desc": "Miocene Columbia River Basalt Group, Grande Ronde Basalt",
+"quad": "Compiled"
+},
+"13272": {
+"label": "Mv(wpr)",
+"desc": "Miocene Columbia River Basalt Group, Wanapum Basalt",
+"quad": "Compiled"
+},
+"13273": {
+"label": "Mv(wr)",
+"desc": "Miocene Columbia River Basalt Group, Wanapum Basalt",
+"quad": "Compiled"
+},
+"13284": {
+"label": "Qgt",
+"desc": "Pleistocene continental glacial till",
+"quad": "Compiled"
+},
+"13290": {
+"label": "Mv(sem)",
+"desc": "Miocene Columbia River Basalt Group, Saddle Mountains Basalt",
+"quad": "Compiled"
+},
+"13297": {
+"label": "Ql",
+"desc": "Quaternary eolian deposits, loess",
+"quad": "Compiled"
+},
+"13299": {
+"label": "Mv(sp)",
+"desc": "Miocene Columbia River Basalt Group, Saddle Mountains Basalt",
+"quad": "Compiled"
+},
+"13294": {
+"label": "Qd",
+"desc": "Quaternary dune sand",
+"quad": "Compiled"
+},
+"13295": {
+"label": "Qad",
+"desc": "Pleistocene alpine glacial drift",
+"quad": "Compiled"
+},
+"13292": {
+"label": "TRPMmm",
+"desc": "Mesozoic-Paleozoic metasedimentary rocks",
+"quad": "Compiled"
+},
+"13293": {
+"label": "Qfg",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13298": {
+"label": "Qfg",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13300": {
+"label": "Qfg",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13301": {
+"label": "Qgo",
+"desc": "Pleistocene continental glacial drift",
+"quad": "Compiled"
+},
+"13302": {
+"label": "Eia(sp)",
+"desc": "Tertiary intrusive rocks",
+"quad": "Compiled"
+},
+"13303": {
+"label": "Qs",
+"desc": "Quaternary sedimentary rocks and deposits",
+"quad": "Compiled"
+},
+"13306": {
+"label": "Qfs(3)",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13307": {
+"label": "Qfg(4)",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
+},
+"13308": {
+"label": "Qvl(3sh)",
+"desc": "Quaternary fragmental volcanic rocks and deposits (includes lahars)",
+"quad": "Compiled"
+},
+"13309": {
+"label": "KJmm",
+"desc": "Mesozoic metasedimentary rocks",
+"quad": "Compiled"
+},
+"13310": {
+"label": "CZq(a)",
+"desc": "Paleozoic metasedimentary rocks",
+"quad": "Compiled"
+},
+"13311": {
+"label": "Qgo",
+"desc": "Pleistocene continental glacial drift",
+"quad": "Port Townsend"
+},
+"13314": {
+"label": "Qgo",
+"desc": "Pleistocene continental glacial drift",
+"quad": "Compiled"
+},
+"13313": {
+"label": "Eida",
+"desc": "Tertiary intrusive rocks",
+"quad": "Compiled"
+},
+"13312": {
+"label": "Qfg",
+"desc": "Pleistocene outburst flood deposits",
+"quad": "Compiled"
 }
 }
