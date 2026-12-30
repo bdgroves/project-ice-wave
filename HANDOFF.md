@@ -83,7 +83,7 @@ The page is live (Pages enabled October 4).
 **v5, "Where to look instead":**
 - `tools/v5/quarries.py` takes every active WA DNR surface-mine permit (861 on December 30, 2026) and looks up what each is cut into on the WA DNR 1:100,000 geologic map (layer 11).
   - 478 are in Ice Age ground: 120 flood deposits, 26 loess, 9 lake/bog, 323 glacial.
-  - The Coyote Canyon pit (Mahaffey Rock Pit #1, permit 11422) is on loess and ranks 189th of 861. That's a check, not a blind test.
+  - The Coyote Canyon pit (Mahaffey Rock Pit #1, permit 11422) is on loess and ranked 191 of 861 on December 30, 2026. That's a check, not a blind test.
 - **The state took down its permit map service around the end of October 2026,** and the weekly job failed quietly from November 2 to December 28. Since December 30 it reads DNR's quarterly zip (`ger_portal_surface_mine_sites.zip`), and the run goes red if that doesn't load.
 - It also pulls Ice Age finds from PBDB and GBIF (fossil specimens only). They came from iDigBio until it retired its search service in 2026; its records are in GBIF now. The old notebooks (`01b`) still call the retired service.
 - **Outputs:** `data/v5/quarries.csv`, `quarries.geojson`, `finds.geojson` and `eval.json`. eval.json includes new and closed permits.
