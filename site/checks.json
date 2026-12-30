@@ -15,13 +15,13 @@
    "ground squirrel",
    "gull",
    "horned lizard",
-   "human",
    "pocket gopher",
    "pocket mouse",
    "prairie dog",
    "snapping turtle",
    "vole"
   ],
+  "human_records": 1,
   "by_state": {
    "Montana": 18,
    "Nevada": 8,
@@ -186,6 +186,21 @@
    "place_out_auc": 0.646,
    "background_flagged": 0.179
   },
+  "east_without_lith_or_tri": {
+   "features": [
+    "elevation",
+    "slope",
+    "aspect",
+    "tpi_15m"
+   ],
+   "records": 40,
+   "places": 28,
+   "record_loo_found": 16,
+   "place_out_records_found": 13,
+   "place_out_places_found": 10,
+   "place_out_auc": 0.641,
+   "background_flagged": 0.176
+  },
   "east_tpi_only": {
    "features": [
     "tpi_15m"
@@ -230,6 +245,17 @@
    "background_flagged": 0.341
   }
  },
+ "measured": {
+  "presence_30m_grid": 17,
+  "presence_refetched": 23,
+  "presence_still_zero": 2,
+  "background_refetched": 273,
+  "tri_per_slope": {
+   "presence_30m_grid": 24.0,
+   "presence_refetched": 15.7,
+   "background": 15.8
+  }
+ },
  "tpi": {
   "targets_with_tpi": 20,
   "valley_floor": 12,
@@ -256,9 +282,9 @@
   "lat": 46.30028,
   "lon": -120.13361,
   "coyote_canyon": {
-   "lat": 46.159,
-   "lon": -119.2657,
-   "source": "OpenStreetMap way 1363154300",
+   "lat": 46.2,
+   "lon": -119.3,
+   "approximate": true,
    "name": "Coyote Canyon Mammoth Site"
   },
   "km_to_coyote_canyon": 68.6,
@@ -275,7 +301,7 @@
   },
   "nearest_training_km": 80.2,
   "nearest_training": "bison (Bison)",
-  "dig_began": "2008 (quarry find 1999)"
+  "dig_began": "2010 (bones found 1999)"
  },
  "modern": {
   "west_records": 31,

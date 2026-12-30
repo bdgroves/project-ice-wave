@@ -15,6 +15,9 @@ What it checks (each one prints, and lands in checks.json for the page):
                 instead of 500 so this runs in a few minutes (the counts move by a record or two).
   5. tpi        The "valley floor" claim: how many valley-floor targets are on level water patches,
                 and how well TPI on its own separates fossil places from background.
+                Also whether terrain itself was measured one way: 17 of the 40 fossil sites kept values
+                from the 30 m grid, while the other 23 and all the background were
+                fetched again on a grid of about 15 by 22 m (two of the 23 came back as zeros again).
   6. e02        How far target E02 is from the Coyote Canyon mammoth site, and where E02 ranks in
                 the final model.
 
@@ -100,7 +103,8 @@ out["training"] = {
     "biggest_place": int(pres.place.value_counts().iloc[0]),
     "large_mammals": int((big == True).sum()),                         # noqa: E712
     "not_large_mammals": int((big == False).sum()),                    # noqa: E712
-    "small": sorted({k[0] for k, b in zip(kinds, big) if b is False}),
+    "small": sorted({k[0] for k, b in zip(kinds, big) if b is False and k[0] != "human"}),
+    "human_records": int(kinds.map(lambda k: k[0] == "human").sum()),
     "by_state": pres.state_query.value_counts().to_dict(),
     "background": int(len(bg)),
 }
@@ -169,6 +173,7 @@ T = ["elevation", "slope", "aspect", "tri"]
 out["retest"] = {
     "east_as_built": retest(dd, T + ["lith_score", "tpi_15m"]),
     "east_without_lith": retest(dd, T + ["tpi_15m"]),
+    "east_without_lith_or_tri": retest(dd, ["elevation", "slope", "aspect", "tpi_15m"]),
     "east_tpi_only": retest(dd, ["tpi_15m"]),
     "west_as_built": retest(west, T + ["lith_score"]),
     "west_terrain_only": retest(west, T),
@@ -177,6 +182,18 @@ for k, v in out["retest"].items():
     print(f"4. {k}: record-LOO {v['record_loo_found']}/{v['records']}; whole places left out: "
           f"{v['place_out_places_found']}/{v['places']} places ({v['place_out_records_found']} records), "
           f"AUC {v['place_out_auc']}, background flagged {v['background_flagged']:.0%}")
+
+# terrain at the 23 all-zero fossil records was fetched again (15 by 22 m) for the final model, though two stayed at zero;
+# the other 17 kept their 30 m values
+def tri_per_slope(d):
+    d = d[d.slope > 0.05]
+    return round(float((d.tri / np.tan(np.radians(d.slope))).median()), 1)
+
+
+out["measured"] = {"presence_30m_grid": int((~zero_p).sum()), "presence_refetched": int(zero_p.sum()), "presence_still_zero": int(((pres.elevation == 0) & (pres.slope == 0)).sum()), "background_refetched": int(len(bg)),
+                   "tri_per_slope": {"presence_30m_grid": tri_per_slope(pres[~zero_p.values]), "presence_refetched": tri_per_slope(pres[zero_p.values]),
+                                     "background": tri_per_slope(bg)}}
+print("4b. measured:", out["measured"])
 
 # ── 5. tpi ───────────────────────────────────────────────────────────────
 withtpi = [t for t in ev if "tpi_m" in t and "level_km2" in t]
@@ -195,12 +212,14 @@ cc = osm.get("coyote_canyon")                 # from tools/osm.py: the "Coyote C
 e02 = next(t for t in targets if t["rank"] == 2)
 near = pres.assign(d=km(e02["lat"], e02["lon"], pres.latitude, pres.longitude)).sort_values("d").iloc[0]
 out["e02"] = {
-    "lat": e02["lat"], "lon": e02["lon"], "coyote_canyon": cc,
+    "lat": e02["lat"], "lon": e02["lon"],
+    # rounded on purpose: McBones' own site doesn't give the dig's address, so the page only shows roughly where it is
+    "coyote_canyon": cc and {"lat": round(cc["lat"], 1), "lon": round(cc["lon"], 1), "approximate": True, "name": cc["name"]},
     "km_to_coyote_canyon": round(float(km(e02["lat"], e02["lon"], cc["lat"], cc["lon"])), 1) if cc else None,
     "v3_rank_east": 1, "v4_rank_east": e02.get("v4_rank"), "east_targets": len(ev),
     "level_km2": e02.get("level_km2"), "elev_m": e02.get("elev_m"), "osm": e02.get("osm"),
     "nearest_training_km": round(float(near.d), 1), "nearest_training": f"{GENUS.get(near.genus, (near.genus,))[0]} ({near.genus})",
-    "dig_began": "2008 (quarry find 1999)",
+    "dig_began": "2010 (bones found 1999)",
 }
 print("6. e02:", out["e02"])
 

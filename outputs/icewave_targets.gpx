@@ -3,7 +3,7 @@
   xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
     <name>Project IceWave — Pleistocene Megafauna Targets</name>
-    <desc>50 priority field targets | WA/OR/NV | AUC 0.853 | March 2026</desc>
+    <desc>OLD LIST, March 2026. Don't navigate by this file: the model behind it didn't hold up, its top picks turned out to be water, and nobody had checked whose land these points are on. See brooksgroves.com/project-ice-wave</desc>
   </metadata>
   <wpt lat="42.932555" lon="-117.245041">
     <name>IW-01</name>

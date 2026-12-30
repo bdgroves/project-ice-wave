@@ -27,13 +27,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q pandas numpy scipy "scikit-learn==1.9.1" rasterio pillow   # pinned: the re-check's counts shift between versions
+      - run: pip install -q pandas numpy scipy "scikit-learn==1.9.1" rasterio pillow geopandas pyogrio   # pinned: the re-check's counts shift between versions
       - name: What OpenStreetMap maps at each target (once; the answer is committed)
         run: python tools/osm.py ${{ inputs.refresh_osm && '--refresh' || '' }} || echo "::warning::Overpass didn't answer; the page goes without it"
       - name: Check PBDB for Pleistocene vertebrates (keeps last week's file if PBDB doesn't answer)
         run: python tools/pbdb.py || echo "::warning::PBDB didn't answer; keeping the last check"
       - name: Washington's active pits, by the Ice Age ground they cut (and any new permits)
-        run: python tools/v5/quarries.py || echo "::warning::WA DNR didn't answer; keeping last week's pit list"
+        id: pits
+        continue-on-error: true      # keeps last week's pit list; the last step below makes the run go red so it gets noticed
+        run: python tools/v5/quarries.py
       - name: Build the page's data
         run: python tools/build.py
       - name: Re-check the model's numbers
@@ -47,3 +49,6 @@ jobs:
           git commit -q -m "page data: PBDB check $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           git fetch -q origin main && test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" || { echo "::error::push didn't land"; exit 1; }
+      - name: Say so if the pit list didn't load
+        if: steps.pits.outcome == 'failure'
+        run: echo "::error::Washington's pit list didn't load; the page shows the last good one and its date"; exit 1

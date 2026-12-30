@@ -73,17 +73,18 @@ The page is live (Pages enabled October 4).
 The page is live (Pages enabled October 4).
 
 **The recheck:** `tools/check.py` writes `site/checks.json`, with scikit-learn pinned at 1.9.1 because the counts shift between versions.
-- **E02 "validation":** E02 is 69 km from the Coyote Canyon Mammoth Site (its outline is OSM way 1363154300) and sits on a flattened water patch in the Yakima Valley. The dig has run since 2008, with the bones found in 1999. The final model ranks E02 23rd of 25.
-- **East model's 36/40:** every background point got a default lithology score of 0.5, so "not 0.5" meant "fossil". It reproduces as 37/40. Without that score, holding out whole places, AUC is 0.65 (10 of 28 places found, while flagging 18% of background).
-- **Zero terrain:** 23 of 40 east records (all of Montana plus 5 in Idaho) had all-zero terrain, so the model learned that zeros mean fossils. The top 6 east targets are on water: Lake Bryan, Lower Granite Lake, Bear Lake, Waptus Lake, Lake Wallula and others.
+- **E02 "validation":** E02 is 69 km from the Coyote Canyon Mammoth Site (its outline is OSM way 1363154300) and sits on a flattened water patch in the Yakima Valley. The dig has run since 2010, with the bones found in 1999 (digging topsoil). E02 is on tribal land on BLM's map, and so are E05 and E15 (`data/checks/land.json`). The final model ranks E02 23rd of 25.
+- **East model's 36/40:** every background point got a default lithology score of 0.5, so "not 0.5" meant "fossil". It reproduces as 37/40. Without that score, holding out whole places, AUC is 0.65 (10 of 28 places found, while flagging 18% of background). Two catches: 17 of the 40 fossil records kept 30 m terrain while nearly everything else was re-fetched on a 15 by 22 m grid (two stayed at zero), and 151 of the 273 background points are outside the five states.
+- **Zero terrain:** 23 of 40 east records (all of Montana plus 5 in Idaho) had all-zero terrain, so the model learned that zeros mean fossils. The top 6 east targets all have zero slope and ruggedness: Lake Bryan, Lower Granite Lake, Bear Lake and three unnamed dead-level patches (E02, E05, E15). Lower down the list are Waptus Lake and Lake Wallula.
 - **West model:** AUC 0.890 drops to 0.63 on terrain alone. 6 of its 31 records are in British Columbia.
 - **Modern animals in the west data:** 6 of the 31 records are modern museum specimens, including a horse, bison and elk from Woodland Park Zoo, Hoh River elk from 1915, and others. They're listed in `data/checks/modern_records.json`.
-- **Not megafauna:** 16 of the 40 east records are small animals or birds.
+- **Not megafauna:** 15 of the 40 east records are small animals, birds or fish, and one is a human record (keep it off the map). The page shows the Coyote Canyon dig only roughly, because McBones' own site doesn't give its address.
 
 **v5, "Where to look instead":**
 - `tools/v5/quarries.py` takes all 859 active WA DNR surface-mine permits and looks up what each is cut into on the WA DNR 1:100,000 geologic map (layer 11).
   - 478 are in Ice Age ground: 117 flood deposits, 25 loess, 10 lake/bog, 326 glacial.
   - The Coyote Canyon pit (Mahaffey Rock Pit #1, permit 11422) is on loess and ranks 185th of 859. That's a check, not a blind test.
+- **The state took down its permit map service around the end of October 2026,** and the weekly job failed quietly from November 2 to December 28. Since December 30 it reads DNR's quarterly zip (`ger_portal_surface_mine_sites.zip`), and the run goes red if that doesn't load.
 - It also pulls Ice Age finds from PBDB and iDigBio (fossil specimens only): 71 records at 14 places.
 - **Outputs:** `data/v5/quarries.csv`, `quarries.geojson`, `finds.geojson` and `eval.json`. eval.json includes new and closed permits.
 - **Workflows:**

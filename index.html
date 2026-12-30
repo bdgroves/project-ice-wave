@@ -99,7 +99,7 @@ footer a{color:#fff}
       <div>
         <div class="k">Ice Age animals · WA · OR · NV · ID · MT · a model, rechecked</div>
         <h1>Ice<span>Wave</span></h1>
-        <p class="dek">I built a model to point at places in the Northwest where mammoths and other Ice Age animals might be buried. When I re-checked it, its favourite places turned out to be rivers and reservoirs. So now IceWave looks where Washington's Ice Age bones actually turn up: wherever someone is digging into the right ground.</p>
+        <p class="dek">I built a model to point at places in the Northwest where mammoths and other Ice Age animals might be buried. When I re-checked it, its favourite places turned out to be rivers and reservoirs. So now IceWave looks where several of Washington's best-known Ice Age finds turned up: where someone is digging into the right ground.</p>
       </div>
       <div class="status" id="status">Loading…</div>
     </header>
@@ -116,7 +116,7 @@ footer a{color:#fff}
       <span><i style="background:var(--small)"></i>small animal, bird or fish</span>
       <span><i style="background:transparent;border:2px solid var(--fossil)"></i>no terrain values</span>
       <span><i class="sq" style="background:var(--water)"></i>Target on water</span>
-      <span><i class="sq" style="background:var(--zero)"></i>Target with all-zero terrain</span>
+      <span><i class="sq" style="background:var(--zero)"></i>Target with zero slope and ruggedness</span>
       <span><i class="sq" style="background:var(--land)"></i>Other target</span>
       <span><i style="background:#fff;border:3px solid #1b2230"></i>Coyote Canyon mammoth site</span>
     </div>
@@ -131,8 +131,8 @@ footer a{color:#fff}
 
   <section id="pits">
     <h2>Where to look instead</h2>
-    <p class="lede">Washington's best-known Ice Age finds have one thing in common: someone was digging. Quarry workers found the <a href="https://www.mcbones.org/history--research.html">Coyote Canyon mammoth</a> in a rock pit south of Kennewick in 1999. Emanuel Manis found the <a href="https://www.historylink.org/File/8511">Sequim mastodon</a> with a backhoe, digging a pond, in 1977. A road crew found the <a href="https://www.cwu.edu/academics/anthropology/mammoth/about.php">Wenas Creek mammoth</a> near Selah in 2005, and builders found a <a href="https://www.cbsnews.com/amp/news/scientists-hope-to-lift-mammoth-tusk-from-trench-in-seattle">mammoth tusk</a> 30 feet down in a Seattle apartment excavation in 2014. The ground that holds them is Ice Age ground: flood deposits, loess, old lake beds and bogs, glacial gravels. Bedrock basalt doesn't.</p>
-    <p class="lede">So IceWave now maps every active surface-mine permit in Washington and checks what each pit is cut into, on the state's 1:100,000 geologic map. Every Monday it checks the permit list again, so a new pit in Ice Age ground shows up here.</p>
+    <p class="lede">Several of Washington's best-known Ice Age finds have one thing in common: someone was digging. A topsoil dig south of Kennewick turned up the <a href="https://www.mcbones.org/history--research.html">Coyote Canyon mammoth</a> in 1999. Emanuel Manis found the <a href="https://www.historylink.org/File/8511">Sequim mastodon</a> with a backhoe, digging a pond, in 1977. A road crew found the <a href="https://www.cwu.edu/academics/anthropology/mammoth/about.php">Wenas Creek mammoth</a> near Selah in 2005, and builders found a <a href="https://www.cbsnews.com/amp/news/scientists-hope-to-lift-mammoth-tusk-from-trench-in-seattle">mammoth tusk</a> 30 feet down in a Seattle apartment excavation in 2014. (Not every find needs a shovel: in 2016 a <a href="https://burkemuseum.org/news/mammoth-find-sequim">mammoth skull</a> came out of a bluff by Sequim Bay.) The ground that holds them is Ice Age ground: flood deposits, loess, old lake beds and bogs, glacial gravels. Bedrock basalt doesn't.</p>
+    <p class="lede">So IceWave now maps every active surface-mine permit in Washington and checks what each pit is cut into, on the state's 1:100,000 geologic map. Every Monday it checks the state's permit list again. The state updates that list about every three months, so a new pit in Ice Age ground shows up here a little late. <b>These are working pits on private or leased land, so please don't go in.</b></p>
     <div class="cards" id="pitcards"></div>
     <div id="pitmap" role="region" aria-label="Map of Washington's active surface mines, coloured by the ground each one cuts"></div>
     <div class="key">
@@ -155,19 +155,19 @@ footer a{color:#fff}
     <p class="lede">The model scored terrain cells across five states, kept the best cell in each one-degree square, and listed the top ones: 17 west of the Cascades and 25 east. Here's each one with what's actually there. The final east model (v4) re-ranked the same 25; the column shows where each one ended up.</p>
     <div class="tabs"><button id="tEast" aria-pressed="true">East · 25</button><button id="tWest" aria-pressed="false">West · 17</button></div>
     <div class="tbl"><table id="targets"><thead></thead><tbody></tbody></table></div>
-    <p class="note">"Level patch" is the area around the target where the 3DEP elevation surface is flat to within a centimetre. Elevation models draw lakes, reservoirs and wide rivers as one flat level, so a patch of a square kilometre is water. Water names come from OpenStreetMap. The full lists are <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/model/icewave_v3_top50_lidar.csv">icewave_v3_top50_lidar.csv</a> and <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/model/icewave_v4_final_top50.csv">icewave_v4_final_top50.csv</a>.</p>
+    <p class="note">"Level patch" is the area around the target where the 3DEP elevation surface is within a centimetre of the target's own height. Elevation models draw lakes, reservoirs and wide rivers as one flat level, so a patch of a square kilometre is water. Water names come from OpenStreetMap. The full lists are <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/model/icewave_v3_top50_lidar.csv">icewave_v3_top50_lidar.csv</a> and <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/model/icewave_v4_final_top50.csv">icewave_v4_final_top50.csv</a>.</p>
   </section>
 
   <section>
     <h2>Close-ups</h2>
-    <p class="lede">For twenty east targets I pulled USGS 3DEP elevation at about 14 m and drew a hillshade, the topographic position and slope. One more correction: the middle panel is labelled "blue = valley", but its colours run the other way, so red is low ground and blue is high. The README called these LiDAR; they're 3DEP elevation fetched at 14 m, which in eastern Washington is built from lidar but isn't raw lidar. Look at the star: on many of them it sits on a perfectly smooth, featureless surface. That's water.</p>
+    <p class="lede">For twenty east targets I pulled USGS 3DEP elevation at about 14 by 20 m and drew a hillshade, the topographic position and slope. One more correction: the middle panel is labelled "blue = valley", but its colours run the other way, so red is low ground and blue is high. The README called these LiDAR; they're 3DEP elevation fetched at that size, which in eastern Washington is built from lidar but isn't raw lidar. Look at the star: on many of them it sits on a perfectly smooth, featureless surface. That's water.</p>
     <div class="gallery" id="gallery"></div>
   </section>
 
   <section class="two">
     <div>
       <h2>The real mammoth</h2>
-      <p>The Coyote Canyon Mammoth Site is real and well worth a visit. Quarry workers south of Kennewick found big bones in 1999; the McBones Research Center has been excavating a Columbian mammoth there since 2008, in deposits left by the Ice Age floods that poured out of Glacial Lake Missoula and across eastern Washington between roughly 18,000 and 15,000 years ago. They run tours.</p>
+      <p>The Coyote Canyon Mammoth Site is real and well worth a visit. Someone digging topsoil south of Kennewick hit big bones in 1999, and the McBones Research Center has been excavating a Columbian mammoth there since 2010. It died about 17,400 years ago, <a href="https://doi.org/10.3390/quat4030020">probably in one of the floods</a> that poured out of Glacial Lake Missoula and across eastern Washington between roughly 20,000 and 14,000 years ago. They run tours from spring to fall, by booking.</p>
       <p>It's a fine example of exactly what IceWave was hoping to find: big animals caught and buried by the floods in the Columbia Basin. It just isn't where the model pointed. <span id="ccline"></span></p>
       <p class="note">Learn more, and book a tour, at <a href="https://www.mcbones.org/">mcbones.org</a>. It's an active, permitted excavation on private land; please don't visit outside a tour.</p>
     </div>
@@ -176,14 +176,15 @@ footer a{color:#fff}
       <div class="callout">
         <h3>Look, photograph, report. Don't collect.</h3>
         <p>Vertebrate fossils on federal land can only be collected under a permit, under the Paleontological Resources Preservation Act. Much of the Columbia Basin, the Willamette Valley and Puget Sound is private land: farm fields, quarries and back yards, so ask before you walk. If you find bone, leave it where it is, photograph it with something for scale, note the coordinates, and tell the landowner or land agency, or a museum such as the Burke in Seattle.</p>
-        <p>And skip the targets on water. Several of them are in the middle of a river or a reservoir.</p>
+        <p><b>If a bone might be human, don't touch it.</b> <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=27.44.055">Washington law</a> says to tell the county coroner and the local police right away. Anywhere else, call the local police.</p>
+        <p>And skip the old targets. Several are in the middle of a river or a reservoir, and three (E02, E05 and E15) are on tribal land on BLM's ownership map, which I first checked on December 30, 2026. IceWave is a hobby project: it isn't a survey, a land title check or permission to go anywhere.</p>
       </div>
     </div>
   </section>
 
   <section>
     <h2>What's next</h2>
-    <p class="lede">The pit list is the useful part now: a short, real list of places where Ice Age ground is being opened up this year. The model itself still needs rebuilding, not tuning:</p>
+    <p class="lede">The pit list is the useful part now: a real list of permitted pits in Ice Age ground. The model itself still needs rebuilding, not tuning:</p>
     <ul class="plain lede">
       <li>Measure every input the same way at fossil records and at background points: the same elevation source, and real geology at both, not a default for one side.</li>
       <li>Mask out water before scoring, so a flattened river can never be a target.</li>
@@ -220,7 +221,7 @@ function verdict(p){
   const w = p.osm && p.osm.water;
   if (w || (p.level_km2 ?? 0) >= WATER_KM2 || (p.zero_terrain && p.osm && p.osm.waterway))
     return {c:'var(--water)', hex:'#2f86c9', k:'water', t: w ? (['water','river','reservoir','lake'].includes(w) ? `on a ${w}` : `on ${w}`) : (p.osm && p.osm.waterway ? `on a level patch of ${p.level_km2} km² by the ${p.osm.waterway}` : `on a level patch of ${p.level_km2} km², flattened the way elevation models draw water`)};
-  if (p.zero_terrain) return {c:'var(--zero)', hex:'#c7472f', k:'zero', t:'terrain values all zero; no close-up to check'};
+  if (p.zero_terrain) return {c:'var(--zero)', hex:'#c7472f', k:'zero', t:'zero slope and ruggedness; no close-up to check'};
   return {c:'var(--land)', hex:'#0f6b43', k:'land', t: p.osm && p.osm.waterway ? `on land, within 100 m of the ${p.osm.waterway}` : 'on land'};
 }
 
@@ -271,13 +272,13 @@ async function main(){
         html:`<div style="background:${v.hex};color:#fff;font:600 12px/18px 'Barlow Condensed',sans-serif;text-align:center;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);border-radius:3px">${p.id}</div>`})}).addTo(map);
       m.bindPopup(`<b>${p.id}</b> <span class="m">· ${p.eco} · v3 #${p.v3_rank}${p.v4_rank ? ` · final v4 #${p.v4_rank} of 25` : ''}</span>
         <div class="m">${ll(p.lat, p.lon)}${p.elev_m ? ' · ' + p.elev_m + ' m' : ''}${p.tpi_m !== undefined ? ' · TPI ' + (p.tpi_m > 0 ? '+' : '') + p.tpi_m + ' m' : ''}</div>
-        <span style="color:${v.hex};font-weight:600">${esc(v.t)}</span>${p.osm && p.osm.protected ? `, inside ${esc(p.osm.protected)}` : ''}
+        <span style="color:${v.hex};font-weight:600">${esc(v.t)}</span>${p.osm && p.osm.protected ? `, inside ${esc(p.osm.protected)}` : ''}${p.land === 'tribal' ? ' · <b style="font-size:14px">tribal land</b>' : ''}
         ${p.panel ? `<img src="site/${p.panel}" alt="Terrain close-up ${p.id}" onclick="zoom('outputs/lidar_${p.id}.png','${p.id}')">` : ''}`, {maxWidth:340});
     });
     if (e02 && e02.coyote_canyon) {
       const cc = e02.coyote_canyon;
       L.circleMarker([cc.lat, cc.lon], {radius:9, color:'#1b2230', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(map)
-        .bindPopup(`<b>Coyote Canyon mammoth site</b><div class="m">McBones Research Center · excavating since 2008</div>A Columbian mammoth in Ice Age flood deposits, south of Kennewick. <b style="font-size:14px">${e02.km_to_coyote_canyon} km</b> from E02, the target IceWave said had "called its shot" here.`);
+        .bindPopup(`<b>Coyote Canyon mammoth site</b><div class="m">McBones Research Center · excavating since 2010 · approximate spot</div>A Columbian mammoth in Ice Age flood deposits, south of Kennewick. <b style="font-size:14px">${e02.km_to_coyote_canyon} km</b> from E02, the target IceWave said had "called its shot" here.`);
       L.polyline([[cc.lat, cc.lon], [e02.lat, e02.lon]], {color:'#1b2230', weight:2, dashArray:'4 6', interactive:false}).addTo(map);
     }
   } catch(e) { console.error(e); }
@@ -288,25 +289,25 @@ async function main(){
     const water = T.filter(p => verdict(p).k === 'water').length;
     const cards = [
       {hot:1, k:'E02 and the mammoth', big:`${Math.round(e02.km_to_coyote_canyon)} km`, was:'"the predicted pixel"',
-       p:`E02 isn't at the Coyote Canyon dig; it's ${Math.round(e02.km_to_coyote_canyon)} km away, ${e02.osm && e02.osm.water ? `on the ${esc(e02.osm.water)}` : `on a ${e02.level_km2.toFixed(1)} km² patch the elevation model has flattened to one level, the way it draws ponds and rivers`}. The dig has been running since 2008, so it wasn't a blind test either; and the notebook marked E02 "validated" in code simply because it was first in the list. The final model ranks it ${e02.v4_rank_east} of ${e02.east_targets}.`},
-      {hot:1, k:'Zeros looked like fossils', big:`${z.presence_all_zero} of ${z.presence}`, was:'"slope = 0 at 30 m resolution"',
-       p:`The elevation grid never reached Montana, so all ${z.presence_all_zero_states.Montana} Montana records${z.presence_all_zero_states.Idaho ? ` and ${z.presence_all_zero_states.Idaho} in Idaho` : ''} went in with elevation, slope, aspect and ruggedness all exactly 0. The model learned that zeros mean fossils. Out in the landscape, zero slope and zero ruggedness is what water looks like, so ${z.top6_all_zero} of the top ${z.top6_east.length} east targets are all zeros, and ${water} of the 25 sit on water: rivers, reservoirs, lakes and ponds.`},
+       p:`E02 isn't at the Coyote Canyon dig; it's ${Math.round(e02.km_to_coyote_canyon)} km away, ${e02.osm && e02.osm.water ? `on the ${esc(e02.osm.water)}` : `on a ${e02.level_km2.toFixed(1)} km² patch the elevation model has flattened to one level, the way it draws ponds and rivers`}. The bones turned up in 1999 and the dig has been running since 2010, so it wasn't a blind test either; and the notebook marked E02 "validated" in code simply because it was first in the list. The final model ranks it ${e02.v4_rank_east} of ${e02.east_targets}.`},
+      {hot:1, k:'Zeros looked like fossils', big:`${z.presence_all_zero} of ${z.presence}`, was:'"slope=0, TRI=0"',
+       p:`The elevation grid never reached Montana, so all ${z.presence_all_zero_states.Montana} Montana records${z.presence_all_zero_states.Idaho ? ` and ${z.presence_all_zero_states.Idaho} in Idaho` : ''} went in with elevation, slope, aspect and ruggedness all exactly 0. The model learned that zeros mean fossils. Out in the landscape, zero slope and zero ruggedness is what water looks like, so ${z.top6_all_zero} of the top ${z.top6_east.length} east targets have zero slope and ruggedness, and ${water} of the 25 sit on water: rivers, reservoirs, lakes and ponds.`},
       {hot:1, k:'A label, not geology', big:`${tr.east_records - li.east_v4.presence_at_background_value} of ${tr.east_records}`, was:'LOO recall 36/40 (90%)',
-       p:`Every random background point was given the same rock score (${li.east_v4.background_values[0]}) instead of being looked up on the geologic map; none of the ${tr.east_records} fossil records has that value. So "not ${li.east_v4.background_values[0]}" means "fossil", perfectly. That's the 90%. Take the rock score out and leave out whole places, and it finds ${nl.place_out_places_found} of ${nl.places} places it hadn't seen only by also flagging ${pct(nl.background_flagged)} of random ground: AUC ${f2(nl.place_out_auc)}, where 0.5 is a coin toss.`},
-      {k:'Valley floors', big:`${tp.valley_floor_on_level_patch} of ${tp.valley_floor}`, was:'"13 of 20 valley floor"',
+       p:`Every random background point was given the same rock score (${li.east_v4.background_values[0]}) instead of being looked up on the geologic map; none of the ${tr.east_records} fossil records has that value. So "not ${li.east_v4.background_values[0]}" means "fossil", perfectly. That's the 90%. Take the rock score out and leave out whole places, and it finds ${nl.place_out_places_found} of ${nl.places} places it hadn't seen only by also flagging ${pct(nl.background_flagged)} of random ground: AUC ${f2(nl.place_out_auc)}, where 0.5 is a coin toss. Even that has a catch: ${checks.measured.presence_30m_grid} of the ${tr.east_records} fossil records kept terrain values from the older 30 m grid, while the random points and nearly all the rest were measured again on a finer one.`},
+      {k:'Valley floors', big:`${tp.valley_floor_on_level_patch} of ${tp.valley_floor}`, was:'"13 of 20 east targets confirmed"',
        p:`By the notebook's own threshold ${tp.valley_floor} close-ups are "valley floor"; ${tp.valley_floor_on_level_patch} of those are water surfaces. A river is the bottom of its valley, so a deep negative TPI there says nothing about buried bone. On its own, TPI ${tp.tpi_only_auc < 0.55 ? "doesn't tell the fossil places from random ground at all" : 'barely tells the fossil places from random ground'}: AUC ${f2(tp.tpi_only_auc)}.`},
       {k:'The west model', big:`${f2(wt.place_out_auc)}`, was:'AUC 0.890 ± 0.105',
        p:`The west model had the same rock-score shortcut (background ${li.west.background_values.join(', ')}; ${li.west.presence_not_default} of ${li.west.presence} fossil records differ). Tested by leaving out whole places, it scores AUC ${f2(w.place_out_auc)} with the rock score and ${f2(wt.place_out_auc)} on terrain alone, where it finds ${wt.place_out_places_found} of ${wt.places} places it hadn't seen but flags ${pct(wt.background_flagged)} of random ground. ${tr.west_by_osm_state && tr.west_by_osm_state['British Columbia'] ? `And ${tr.west_by_osm_state['British Columbia']} of its ${tr.west_records} records, filed under Washington, are in British Columbia.` : ''}`},
       {k:'What it learned from', big: md ? `${md.modern} of ${md.west_records}` : `${tr.not_large_mammals} of ${tr.east_records}`, was:'"Pleistocene megafauna"',
-       p:`${md ? `${md.modern} of the west model's ${md.west_records} records aren't fossils at all. They're museum specimens of modern animals: a horse, bison and elk from Seattle's Woodland Park Zoo, elk collected in the Hoh valley in 1915, and others. The harvest never asked iDigBio for fossils only. ` : ''}On the east side, ${tr.not_large_mammals} of the ${tr.east_records} "megafauna" records aren't big animals: ${tr.small.slice(0, -1).join(', ')} and ${tr.small.slice(-1)}.`},
+       p:`${md ? `${md.modern} of the west model's ${md.west_records} records aren't fossils at all. They're museum specimens of modern animals: a horse, bison and elk from Seattle's Woodland Park Zoo, elk collected in the Hoh valley in 1915, and others. The harvest never asked iDigBio for fossils only. ` : ''}On the east side, ${tr.not_large_mammals - tr.human_records} of the ${tr.east_records} "megafauna" records are small animals, birds or fish: ${tr.small.slice(0, -1).join(', ')} and ${tr.small.slice(-1)}. One more is a human record, which should never have been in there, so it isn't on the map.`},
     ];
     $('cards').innerHTML = cards.map(c => `<div class="card${c.hot ? ' hot' : ''}"><h3>${c.k}</h3><div class="big">${c.big}</div><div class="was">${esc(c.was)}</div><p>${c.p}</p></div>`).join('');
-    $('holds').innerHTML = `<h3>What still holds</h3><p>The idea is sound: the Ice Age floods really did catch big animals and bury them in the Columbia Basin, and Coyote Canyon proves it. The data harvest (PBDB and iDigBio records across five states) is real and reusable. And the re-check is reproducible: the as-built east model still scores ${a.record_loo_found} of ${a.records} the notebook's way (36 in the notebook; the count shifts by one between scikit-learn versions), which is how I know the shortcut, not the terrain, was doing the work. What IceWave doesn't have yet is a target worth driving to. <b>Treat the list below as a record of what went wrong, not a field guide.</b></p>`;
+    $('holds').innerHTML = `<h3>What still holds</h3><p>The idea is sound: the Ice Age floods really did catch big animals and bury them in the Columbia Basin, and Coyote Canyon shows it. The data harvest (PBDB and iDigBio records across five states) is real and reusable. And the re-check is reproducible: the as-built east model still scores ${a.record_loo_found} of ${a.records} the notebook's way (36 in the notebook; the count shifts by one between scikit-learn versions), which is how I know the shortcut, not the terrain, was doing the work. What IceWave doesn't have yet is a target worth driving to, and three of the old ones (E02, E05 and E15) are on tribal land. <b>Treat the list below as a record of what went wrong, not a field guide.</b></p>`;
   } catch(e) { console.error(e); $('cards').textContent = 'Could not draw the checks: ' + e.message; }
 
   try {
     const cc = e02.coyote_canyon;
-    $('ccline').innerHTML = `E02, the target the old README said had "called its shot", is ${Math.round(e02.km_to_coyote_canyon)} km to the north-west${e02.osm && e02.osm.water ? `, on the ${esc(e02.osm.water)}` : ', on a patch the elevation model has flattened, the way it draws water'}.`;
+    $('ccline').innerHTML = `E02, the target the old README said had "called its shot", is ${Math.round(e02.km_to_coyote_canyon)} km to the west${e02.osm && e02.osm.water ? `, on the ${esc(e02.osm.water)}` : ', on a patch the elevation model has flattened, the way it draws water'}.`;
   } catch(e) {}
 
   // targets table
@@ -317,7 +318,7 @@ async function main(){
     $('targets').querySelector('tbody').innerHTML = rows.map(p => { const v = verdict(p); return `<tr>
       <td><b>${p.id}</b></td><td>${ll(p.lat, p.lon)}</td><td>${p.v3_rank}</td>
       ${east ? `<td>${p.v4_rank ?? '–'}</td><td>${p.level_km2 !== undefined ? p.level_km2 + ' km²' : '–'}</td><td>${p.tpi_m !== undefined ? (p.tpi_m > 0 ? '+' : '') + p.tpi_m + ' m' : '–'}</td>` : ''}
-      <td class="wrap"><span class="pill" style="background:${v.hex}">${v.k}</span> ${esc(v.t)}${p.osm && p.osm.protected ? `, in ${esc(p.osm.protected)}` : ''}</td>
+      <td class="wrap"><span class="pill" style="background:${v.hex}">${v.k}</span> ${esc(v.t)}${p.osm && p.osm.protected ? `, in ${esc(p.osm.protected)}` : ''}${p.land === 'tribal' ? ' · on tribal land' : ''}</td>
       <td>${p.panel ? `<a href="#" onclick="zoom('outputs/lidar_${p.id}.png','${p.id}');return false">${p.id}</a>` : '–'}</td></tr>`; }).join('');
     $('tEast').setAttribute('aria-pressed', east); $('tWest').setAttribute('aria-pressed', !east);
   }
@@ -335,20 +336,23 @@ async function main(){
 }
 main().catch(e => { $('status').textContent = 'Could not load the data: ' + e.message; });
 // ── where to look instead: the pits ──────────────────────────────────────
-const GROUND = {'Ice Age flood deposits':'#c7472f', 'loess':'#e0a63a', 'lake or bog deposits':'#7a4fb5', 'glacial deposits':'#2f86c9',
+const GROUND = {'Ice Age flood deposits':'#c7472f', 'loess':'#e0a63a', 'lake or bog deposits':'#7a4fb5', 'glacial deposits':'#2f86c9', 'not looked up yet':'#9aa3ad',
                 'alluvium':'#9aa3ad', 'other Quaternary':'#9aa3ad', 'bedrock or older':'#4a4f57'};
 async function pits(){
   const [q, finds, ev, checks] = await Promise.all(['data/v5/quarries.geojson','data/v5/finds.geojson','data/v5/eval.json','site/checks.json'].map(get));
   const P = q.features.map(f => ({...f.properties, lon:f.geometry.coordinates[0], lat:f.geometry.coordinates[1]}));
   const bg = ev.by_ground, cc = ev.coyote_canyon_pit;
+  const stale = Date.now() - new Date(ev.checked) > 15 * 864e5;     // the weekly check has missed two Mondays
   const ice = (bg['Ice Age flood deposits'] || 0) + (bg['loess'] || 0) + (bg['lake or bog deposits'] || 0);
   try {
     $('pitcards').innerHTML = [
       {k:'Pits in Ice Age ground', big:`${ev.tier1} of ${ev.mines}`, p:`Of Washington's ${ev.mines} active surface-mine permits, ${ev.tier1} are cut into Ice Age ground: ${bg['Ice Age flood deposits'] || 0} in flood deposits, ${bg['loess'] || 0} in loess, ${bg['lake or bog deposits'] || 0} in lake and bog deposits, and ${bg['glacial deposits'] || 0} in glacial deposits. ${bg['bedrock or older'] || 0} are in bedrock, mostly basalt.`},
-      {k:'The check', big: cc ? cc.ground : '–', p: cc ? `The pit at Coyote Canyon, ${esc(cc.name.replace(/\b\w+/g, w => w[0] + w.slice(1).toLowerCase()))}, is cut into ${esc(cc.unit)}, so it's on the list. That's a check, not a test: I wrote the rules knowing it was on loess, and one pit proves little. It ranks ${cc.rank} of ${cc.of} in quarries.csv's rough order (Ice Age ground first, then bigger and deeper pits).` : ''},
-      {k:'New this week', big: ev.new_permits && ev.new_permits.length ? `${ev.new_permits.length}` : '0', p: ev.new_permits && ev.new_permits.length
-        ? `New permits since the last check: ${ev.new_permits.map(n => `${esc(n.name)} (${esc(n.county)}, ${esc(n.ground)})`).join('; ')}.`
-        : `No new permits since the last check (${fmtDay(ev.checked)}). When one opens in Ice Age ground, it'll be listed here.`},
+      {k:'The check', big: cc ? cc.ground : '–', p: cc ? `There's a permitted rock pit near the Coyote Canyon dig. The state's map puts it on ${esc(cc.unit)}, the same as the dig itself, so it's on the list. That's a check, not a test: I wrote the rules knowing the dig was on loess, and one pit proves little. It ranks ${cc.rank} of ${cc.of} in quarries.csv's rough order (Ice Age ground first, then bigger and deeper pits).` : ''},
+      {k:'New permits', big: stale ? '–' : ev.new_permits && ev.new_permits.length ? `${ev.new_permits.length}` : '0', p: stale
+        ? `The state's permit list hasn't loaded since ${fmtDay(ev.checked)}, so any pit permitted since then is missing here.`
+        : ev.new_permits && ev.new_permits.length
+        ? `First seen in the last 90 days: ${ev.new_permits.map(n => `${esc(n.name)} (${esc(n.county)}, ${esc(n.ground)})`).join('; ')}.`
+        : `None in the last 90 days (checked ${fmtDay(ev.checked)}). When one opens in Ice Age ground, it'll be listed here for three months.`},
     ].map(c => `<div class="card"><h3>${c.k}</h3><div class="big" style="font-size:${String(c.big).length > 8 ? 30 : 46}px">${esc(c.big)}</div><p>${c.p}</p></div>`).join('');
   } catch(e) { console.error(e); }
   try {
@@ -362,14 +366,14 @@ async function pits(){
     L.geoJSON(finds, {pointToLayer:(f, latlng) => L.marker(latlng, {icon: L.divIcon({className:'', iconSize:[10,10], html:'<div style="width:10px;height:10px;background:#1b2230;transform:rotate(45deg)"></div>'})}),
       onEachFeature:(f, l) => l.bindPopup(`<b>Recorded Ice Age find</b><div class="m">${f.properties.sources.join(', ')} · ${f.properties.n} record${f.properties.n > 1 ? 's' : ''}</div><em>${f.properties.taxa.map(esc).join(', ')}</em>`)}).addTo(map);
     const c = checks.e02 && checks.e02.coyote_canyon;
-    if (c) L.circleMarker([c.lat, c.lon], {radius:9, color:'#1b2230', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(map).bindPopup('<b>Coyote Canyon mammoth site</b><div class="m">McBones Research Center</div>');
+    if (c) L.circleMarker([c.lat, c.lon], {radius:9, color:'#1b2230', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(map).bindPopup('<b>Coyote Canyon mammoth site</b><div class="m">McBones Research Center · approximate spot</div>');
   } catch(e) { console.error(e); }
   try {
     const east = P.filter(p => p.lon > -121 && ['Ice Age flood deposits', 'loess', 'lake or bog deposits'].includes(p.ground))
       .sort((a, b) => ((b.acres || 0) * Math.max(b.depth_ft || 0, 1)) - ((a.acres || 0) * Math.max(a.depth_ft || 0, 1))).slice(0, 20);
     $('pittable').querySelector('tbody').innerHTML = east.map(p => `<tr><td><b>${esc(p.name)}</b></td><td class="wrap">${esc(p.operator)}</td><td>${esc(p.county)}</td>
       <td><span class="pill" style="background:${GROUND[p.ground]}">${esc(p.ground)}</span></td><td>${p.acres ?? '–'}</td><td>${p.depth_ft ? p.depth_ft + ' ft' : '–'}</td></tr>`).join('');
-    $('pitnote').innerHTML = `${ice} pits east and west are in flood deposits, loess or lake beds; these are the 20 biggest east of the Cascades, by area times permitted depth. These are working pits on private or leased land: don't go in. If you work at one or know the operator, the ask is simple: if a machine turns up bone, stop, photograph it where it lies, and call the <a href="https://www.burkemuseum.org/">Burke Museum</a>. Data: Washington DNR active surface-mine permits and 1:100,000 geologic map; finds from PBDB and iDigBio (fossil specimens only). The full list is <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/v5/quarries.csv">quarries.csv</a>.`;
+    $('pitnote').innerHTML = `${ice} pits east and west are in flood deposits, loess or lake beds; these are the 20 biggest east of the Cascades, by area times permitted depth. If you work at one or know the operator, the ask is simple: if a machine turns up bone, stop, photograph it where it lies, and call the <a href="https://www.burkemuseum.org/">Burke Museum</a>. Data: Washington DNR active surface-mine permits (last loaded ${fmtDay(ev.checked)}) and 1:100,000 geologic map; finds from PBDB and iDigBio (fossil specimens only). The full list is <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/v5/quarries.csv">quarries.csv</a>.`;
   } catch(e) { console.error(e); }
 }
 pits().catch(e => console.error('pits:', e));

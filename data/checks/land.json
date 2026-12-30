@@ -1,0 +1,10 @@
+{
+ "source": "BLM National Surface Management Agency layer (BLM_Natl_SMA_LimitedScale), queried at each target's coordinates",
+ "checked": "2026-12-30",
+ "note": "Only the targets that layer puts on tribal land (agency code BIA) are listed. The other 39 came back as private, Forest Service, Fish and Wildlife Service or BLM. This is a map lookup, not a title check.",
+ "targets": {
+  "E02": "tribal",
+  "E05": "tribal",
+  "E15": "tribal"
+ }
+}

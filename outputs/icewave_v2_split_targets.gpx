@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" creator="gpx.py -- https://github.com/tkrajina/gpxpy">
+  <metadata>
+    <name>IceWave, old targets (do not navigate by these)</name>
+    <desc>OLD LIST, March 2026. Don't navigate by this file: the model behind it didn't hold up, its top picks turned out to be water, and nobody had checked whose land these points are on. See brooksgroves.com/project-ice-wave</desc>
+  </metadata>
   <wpt lat="45.175277773978785" lon="-122.84194444361265">
     <ele>56.36720275878906</ele>
     <name>IW-W01</name>

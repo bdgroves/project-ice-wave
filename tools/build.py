@@ -7,7 +7,7 @@ Writes
   site/targets.geojson  the 42 targets (17 west, 25 east), with what the re-check found at each:
                         zero terrain values, a level patch on the elevation model, OpenStreetMap water,
                         TPI, the v3 and final-v4 ranks, and the close-up panel if there is one
-  site/known.geojson    the fossil records the two models were trained on
+  site/known.geojson    the fossil records the two models were trained on (less one human record)
   site/panels/E##.jpg   the 20 terrain close-ups from notebook 05, as web-sized JPEGs
   site/live.json        what PBDB lists now that the model never saw, and anything within 10 km of a target
 """
@@ -61,6 +61,7 @@ tg = pd.read_csv(D / "model" / "icewave_v3_top50_lidar.csv")
 fin = pd.read_csv(D / "model" / "icewave_v4_final_top50.csv")
 osm_file = D / "checks" / "osm_targets.json"
 osm = json.loads(osm_file.read_text()) if osm_file.exists() else {}
+land = json.loads((D / "checks" / "land.json").read_text())["targets"]     # targets on tribal land
 v4 = fin[fin.ecoregion == "east"].sort_values("comp_v4_final_norm", ascending=False).reset_index(drop=True)
 v4rank = {int(r["rank"]): i + 1 for i, r in v4.iterrows()}
 v3rank = {}
@@ -89,6 +90,8 @@ for _, r in tg.iterrows():
         p |= level_patch(rank, r.latitude, r.longitude)
     if str(rank) in osm:
         p["osm"] = osm[str(rank)]
+    if tid in land:
+        p["land"] = land[tid]
     png = ROOT / "outputs" / f"lidar_{tid}.png"
     if png.exists() and Image is not None:
         jpg = SITE / "panels" / f"{tid}.jpg"
@@ -106,6 +109,8 @@ exp = pd.read_csv(D / "pbdb" / "icewave_east_expanded.csv")
 known = []
 for (_, r), (_, e) in zip(pres.iterrows(), exp.iterrows()):
     kind, big = GENUS.get(r.genus, (r.genus, None))
+    if kind == "human":      # a person, not an animal: it was wrong to train on it, and it isn't drawn on the map
+        continue
     known.append(pt(r.longitude, r.latitude, {
         "model": "east", "taxon": r.accepted_name, "genus": r.genus, "kind": kind, "large": big,
         "state": r.state_query, "lith_score": float(r.lith_score),
