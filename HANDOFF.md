@@ -81,11 +81,11 @@ The page is live (Pages enabled October 4).
 - **Not megafauna:** 15 of the 40 east records are small animals, birds or fish, and one is a human record (keep it off the map). The page shows the Coyote Canyon dig only roughly, because McBones' own site doesn't give its address.
 
 **v5, "Where to look instead":**
-- `tools/v5/quarries.py` takes all 859 active WA DNR surface-mine permits and looks up what each is cut into on the WA DNR 1:100,000 geologic map (layer 11).
-  - 478 are in Ice Age ground: 117 flood deposits, 25 loess, 10 lake/bog, 326 glacial.
-  - The Coyote Canyon pit (Mahaffey Rock Pit #1, permit 11422) is on loess and ranks 185th of 859. That's a check, not a blind test.
+- `tools/v5/quarries.py` takes every active WA DNR surface-mine permit (861 on December 30, 2026) and looks up what each is cut into on the WA DNR 1:100,000 geologic map (layer 11).
+  - 478 are in Ice Age ground: 120 flood deposits, 26 loess, 9 lake/bog, 323 glacial.
+  - The Coyote Canyon pit (Mahaffey Rock Pit #1, permit 11422) is on loess and ranks 189th of 861. That's a check, not a blind test.
 - **The state took down its permit map service around the end of October 2026,** and the weekly job failed quietly from November 2 to December 28. Since December 30 it reads DNR's quarterly zip (`ger_portal_surface_mine_sites.zip`), and the run goes red if that doesn't load.
-- It also pulls Ice Age finds from PBDB and iDigBio (fossil specimens only): 71 records at 14 places.
+- It also pulls Ice Age finds from PBDB and GBIF (fossil specimens only). They came from iDigBio until it retired its search service in 2026; its records are in GBIF now. The old notebooks (`01b`) still call the retired service.
 - **Outputs:** `data/v5/quarries.csv`, `quarries.geojson`, `finds.geojson` and `eval.json`. eval.json includes new and closed permits.
 - **Workflows:**
   - The weekly `icewave.yml` (Mondays 13:23 UTC) runs `osm.py` (only once) → `pbdb.py` → `quarries.py` → `build.py` → `check.py`.

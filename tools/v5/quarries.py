@@ -7,7 +7,7 @@ Wenas Creek mammoth during road building near Selah (2005), and a mammoth tusk 3
 apartment excavation (2014). (Not all: a mammoth skull came out of a bluff by Sequim Bay in 2016.) So instead of guessing at terrain, v5 ranks the places where the
 digging is happening: every active surface-mine permit in the state, by the rock the pit is cut into.
 
-    python tools/v5/quarries.py          # in CI: needs WA DNR, PBDB and iDigBio
+    python tools/v5/quarries.py          # in CI: needs WA DNR, PBDB and GBIF
 
 1. Mines: Washington DNR active surface-mine permit sites (name, operator, acreage, depth, commodity).
    Until late October 2026 these came from a DNR map service, which has since been taken down, so the
@@ -15,8 +15,8 @@ digging is happening: every active surface-mine permit in the state, by the rock
 2. Geology at each pit: WA DNR 1:100,000 geologic map unit, sorted into kinds of ground: Ice Age
    flood deposits, loess, lake and bog deposits, glacial deposits, alluvium, other Quaternary, bedrock.
    Bones of Ice Age animals are in the first four; essentially never in bedrock.
-3. Known finds: Pleistocene vertebrate fossils in Washington from PBDB and iDigBio (fossil specimens
-   only; the first IceWave also pulled modern museum skins and skeletons, zoo animals included).
+3. Known finds: Pleistocene vertebrate fossils in Washington from PBDB and GBIF (fossil specimens
+   only, and GBIF holds what used to be in iDigBio; the first IceWave also pulled modern museum skins and skeletons, zoo animals included).
 4. Score: the kind of ground sets the tier; within a tier, larger and deeper pits rank higher, and pits
    within 25 km of a recorded Ice Age find get a nudge. The rules were written before ranking, but
    knowing Coyote Canyon sits on loess, so its rank is a check of the rules, not a blind test.
@@ -205,14 +205,24 @@ for r in (pb or {}).get("records", []):
     if r.get("lat") and r.get("lng"):
         finds.append({"source": "PBDB", "taxon": r.get("accepted_name"), "lat": float(r["lat"]), "lon": float(r["lng"]),
                       "precision": r.get("latlng_precision"), "county": r.get("county")})
-rq = {"stateprovince": "washington", "basisofrecord": "fossilspecimen", "geopoint": {"type": "exists"},
-      "genus": ["mammuthus", "mammut", "bison", "equus", "camelops", "paramylodon", "megalonyx", "arctodus", "bootherium",
-                "hemiauchenia", "cervus", "rangifer", "symbos", "ovibos", "castoroides"]}
-ib = get("https://search.idigbio.org/v2/search/records?" + urllib.parse.urlencode({"rq": json.dumps(rq), "limit": 1000}))
-for it in (ib or {}).get("items", []):
-    t = it["indexTerms"]
-    finds.append({"source": "iDigBio", "taxon": (t.get("genus") or "").capitalize(), "lat": t["geopoint"]["lat"], "lon": t["geopoint"]["lon"],
-                  "precision": t.get("coordinateuncertaintyinmeters"), "county": t.get("county"), "inst": t.get("institutioncode")})
+# iDigBio retired its own search service in 2026 and moved its museum records to GBIF, so they come from there now
+BIG = {"Mammuthus", "Mammut", "Bison", "Equus", "Camelops", "Paramylodon", "Megalonyx", "Arctodus", "Bootherium",
+       "Hemiauchenia", "Cervus", "Rangifer", "Symbos", "Ovibos", "Castoroides"}
+ib, offset = [], 0
+while ib is not None and offset < 3000:
+    page = get("https://api.gbif.org/v1/occurrence/search?" + urllib.parse.urlencode(
+        {"country": "US", "stateProvince": "Washington", "basisOfRecord": "FOSSIL_SPECIMEN", "hasCoordinate": "true",
+         "classKey": 359, "limit": 300, "offset": offset}))      # 359 is Mammalia
+    if page is None:
+        ib = None
+        break
+    ib += [r for r in page.get("results", []) if r.get("genus") in BIG]
+    offset += 300
+    if page.get("endOfRecords", True):
+        break
+for r in ib or []:
+    finds.append({"source": "GBIF", "taxon": r["genus"], "lat": r["decimalLatitude"], "lon": r["decimalLongitude"],
+                  "precision": r.get("coordinateUncertaintyInMeters"), "county": r.get("county"), "inst": r.get("institutionCode")})
 last_finds = OUT / "finds.geojson"
 if pb is not None and ib is not None and finds:
     F = pd.DataFrame(finds)
@@ -220,9 +230,9 @@ if pb is not None and ib is not None and finds:
     F["key"] = F.lat.round(2).astype(str) + "_" + F.lon.round(2).astype(str)
     places = F.groupby("key").agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("taxon", "size"),
                                   taxa=("taxon", lambda s: sorted({str(x) for x in s if x})[:8]), sources=("source", lambda s: sorted(set(s)))).reset_index()
-    log(f"Ice Age vertebrate fossil records in WA: {len(F)} at {len(places)} places (PBDB {int((F.source == 'PBDB').sum())}, iDigBio {int((F.source == 'iDigBio').sum())})")
+    log(f"Ice Age vertebrate fossil records in WA: {len(F)} at {len(places)} places (PBDB {int((F.source == 'PBDB').sum())}, GBIF {int((F.source == 'GBIF').sum())})")
 else:      # one of the two didn't answer: keep last week's finds rather than draw half of them
-    log("PBDB or iDigBio didn't answer; keeping the last finds")
+    log("PBDB or GBIF didn't answer; keeping the last finds")
     places = pd.DataFrame([{"lat": f["geometry"]["coordinates"][1], "lon": f["geometry"]["coordinates"][0], **f["properties"]}
                            for f in json.loads(last_finds.read_text())["features"]])
 

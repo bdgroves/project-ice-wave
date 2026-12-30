@@ -343,6 +343,7 @@ async function pits(){
   const P = q.features.map(f => ({...f.properties, lon:f.geometry.coordinates[0], lat:f.geometry.coordinates[1]}));
   const bg = ev.by_ground, cc = ev.coyote_canyon_pit;
   const stale = Date.now() - new Date(ev.checked) > 15 * 864e5;     // the weekly check has missed two Mondays
+  const fresh = (ev.new_permits || []).filter(n => n.tier === 1);
   const ice = (bg['Ice Age flood deposits'] || 0) + (bg['loess'] || 0) + (bg['lake or bog deposits'] || 0);
   try {
     $('pitcards').innerHTML = [
@@ -351,7 +352,7 @@ async function pits(){
       {k:'New permits', big: stale ? '–' : ev.new_permits && ev.new_permits.length ? `${ev.new_permits.length}` : '0', p: stale
         ? `The state's permit list hasn't loaded since ${fmtDay(ev.checked)}, so any pit permitted since then is missing here.`
         : ev.new_permits && ev.new_permits.length
-        ? `First seen in the last 90 days: ${ev.new_permits.map(n => `${esc(n.name)} (${esc(n.county)}, ${esc(n.ground)})`).join('; ')}.`
+        ? `Permits that joined the state's list in the last 90 days, by our weekly check. ${fresh.length ? `${fresh.length} ${fresh.length === 1 ? 'is' : 'are'} in Ice Age ground: ${fresh.slice(0, 8).map(n => `${esc(n.name)} (${esc(n.county)}, ${esc(n.ground)})`).join('; ')}${fresh.length > 8 ? `; and ${fresh.length - 8} more in quarries.csv` : ''}.` : 'None of them is in Ice Age ground.'}`
         : `None in the last 90 days (checked ${fmtDay(ev.checked)}). When one opens in Ice Age ground, it'll be listed here for three months.`},
     ].map(c => `<div class="card"><h3>${c.k}</h3><div class="big" style="font-size:${String(c.big).length > 8 ? 30 : 46}px">${esc(c.big)}</div><p>${c.p}</p></div>`).join('');
   } catch(e) { console.error(e); }
@@ -373,7 +374,7 @@ async function pits(){
       .sort((a, b) => ((b.acres || 0) * Math.max(b.depth_ft || 0, 1)) - ((a.acres || 0) * Math.max(a.depth_ft || 0, 1))).slice(0, 20);
     $('pittable').querySelector('tbody').innerHTML = east.map(p => `<tr><td><b>${esc(p.name)}</b></td><td class="wrap">${esc(p.operator)}</td><td>${esc(p.county)}</td>
       <td><span class="pill" style="background:${GROUND[p.ground]}">${esc(p.ground)}</span></td><td>${p.acres ?? '–'}</td><td>${p.depth_ft ? p.depth_ft + ' ft' : '–'}</td></tr>`).join('');
-    $('pitnote').innerHTML = `${ice} pits east and west are in flood deposits, loess or lake beds; these are the 20 biggest east of the Cascades, by area times permitted depth. If you work at one or know the operator, the ask is simple: if a machine turns up bone, stop, photograph it where it lies, and call the <a href="https://www.burkemuseum.org/">Burke Museum</a>. Data: Washington DNR active surface-mine permits (last loaded ${fmtDay(ev.checked)}) and 1:100,000 geologic map; finds from PBDB and iDigBio (fossil specimens only). The full list is <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/v5/quarries.csv">quarries.csv</a>.`;
+    $('pitnote').innerHTML = `${ice} pits east and west are in flood deposits, loess or lake beds; these are the 20 biggest east of the Cascades, by area times permitted depth. If you work at one or know the operator, the ask is simple: if a machine turns up bone, stop, photograph it where it lies, and call the <a href="https://www.burkemuseum.org/">Burke Museum</a>. Data: Washington DNR active surface-mine permits (last loaded ${fmtDay(ev.checked)}) and 1:100,000 geologic map; finds from PBDB and GBIF (fossil specimens only). The full list is <a href="https://github.com/bdgroves/project-ice-wave/blob/main/data/v5/quarries.csv">quarries.csv</a>.`;
   } catch(e) { console.error(e); }
 }
 pits().catch(e => console.error('pits:', e));
