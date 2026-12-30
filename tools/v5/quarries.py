@@ -112,7 +112,7 @@ def mines_from_download(url=MINES_ZIP):
                 # permit numbers come as 11422, "11422" or "70-011422"
                 g["MINE_PERMIT_NUMBER"] = pd.to_numeric(g.MINE_PERMIT_NUMBER.astype(str).str.extract(r"(\d+)(?:\.0)?\s*$")[0], errors="coerce")
                 for c in ("PERMIT_ACREAGE", "PERMIT_DEPTH"):
-                    g[c] = pd.to_numeric(g[c], errors="coerce")
+                    g[c] = pd.to_numeric(g[c], errors="coerce").round(1)
                 p = g.geometry.to_crs(4326)
                 g["LATITUDE"], g["LONGITUDE"] = p.y, p.x
                 return pd.DataFrame(g[list(FIELDS) + ["LATITUDE", "LONGITUDE"]])
