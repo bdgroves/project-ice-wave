@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T15:02Z",
+ "checked": "2026-12-30T15:05Z",
  "source": "quarterly download",
  "mines": 861,
  "by_ground": {
@@ -109,9 +109,9 @@
    "first_seen": "2026-12-30"
   },
   {
-   "permit": 13306,
-   "name": "Kinsel",
-   "county": "Benton",
+   "permit": 13298,
+   "name": "Montgomery Pit",
+   "county": "Douglas",
    "ground": "Ice Age flood deposits",
    "tier": 1,
    "first_seen": "2026-12-30"
@@ -120,14 +120,6 @@
    "permit": 13312,
    "name": "Priest Rapids Quarry",
    "county": "Grant",
-   "ground": "Ice Age flood deposits",
-   "tier": 1,
-   "first_seen": "2026-12-30"
-  },
-  {
-   "permit": 13298,
-   "name": "Montgomery Pit",
-   "county": "Douglas",
    "ground": "Ice Age flood deposits",
    "tier": 1,
    "first_seen": "2026-12-30"
@@ -145,6 +137,14 @@
    "name": "Phillips Pit",
    "county": "Stevens",
    "ground": "glacial deposits",
+   "tier": 1,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "permit": 13306,
+   "name": "Kinsel",
+   "county": "Benton",
+   "ground": "Ice Age flood deposits",
    "tier": 1,
    "first_seen": "2026-12-30"
   },
@@ -261,17 +261,17 @@
    "first_seen": "2026-12-30"
   },
   {
-   "permit": 13313,
-   "name": "Bolder Quarry",
-   "county": "Ferry",
+   "permit": 13310,
+   "name": "Eva Mine",
+   "county": "Stevens",
    "ground": "bedrock or older",
    "tier": 3,
    "first_seen": "2026-12-30"
   },
   {
-   "permit": 13310,
-   "name": "Eva Mine",
-   "county": "Stevens",
+   "permit": 13313,
+   "name": "Bolder Quarry",
+   "county": "Ferry",
    "ground": "bedrock or older",
    "tier": 3,
    "first_seen": "2026-12-30"
@@ -293,54 +293,20 @@
    "first_seen": "2026-12-30"
   }
  ],
- "closed_permits": [
-  10238,
-  10284,
-  10470,
-  10731,
-  10852,
-  10898,
-  10930,
-  10941,
-  10958,
-  11047,
-  11156,
-  11190,
-  11473,
-  11774,
-  11909,
-  11942,
-  12267,
-  12327,
-  12358,
-  12367,
-  12417,
-  12744,
-  12825,
-  12851,
-  13005,
-  13013,
-  13015,
-  13027,
-  13052,
-  13090,
-  13120,
-  13235,
-  13247
- ],
+ "closed_permits": [],
  "tier1": 478,
- "finds": 71,
- "find_places": 14,
+ "finds": 72,
+ "find_places": 15,
  "coyote_canyon_pit": {
   "name": "MAHAFFEY ROCK PIT #1",
   "permit": 11422,
-  "rank": 189,
+  "rank": 191,
   "of": 861,
   "ground": "loess",
   "unit": "Quaternary eolian deposits, loess",
   "km_to_find": 110.6,
-  "percentile": 0.782,
-  "tier1_rank": 189,
+  "percentile": 0.779,
+  "tier1_rank": 191,
   "tier1": 478
  },
  "find_places_within_3km_of_tier1_pit": 1
