@@ -43,7 +43,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "IceWave v5 (github.com/bdgroves/project-ice-wave)"}
 DNR = "https://gis.dnr.wa.gov/site1/rest/services/Public_Geology/"
 MINES_ZIP = "https://fortress.wa.gov/dnr/geologydata/publications/data_download/ger_portal_surface_mine_sites.zip"
-FIELDS = ["MINE_PERMIT_NUMBER", "MINE_NAME", "APPLICANT_NAME", "COUNTY_NAME", "PERMIT_ACREAGE", "PERMIT_DEPTH", "COMMODITY_DESC"]
+# our names for the fields, and what DNR's download calls them (the October 28, 2026 file uses the second name in each pair)
+FIELDS = {"MINE_PERMIT_NUMBER": "PERMIT_NO", "MINE_NAME": "MINE_NAME", "APPLICANT_NAME": "APPLICANT", "COUNTY_NAME": "COUNTY",
+          "PERMIT_ACREAGE": "PERMIT_ACREAGE", "PERMIT_DEPTH": "PERMIT_DEPTH", "COMMODITY_DESC": "COMMODITY"}
 T0 = time.time()
 
 
@@ -98,17 +100,22 @@ def mines_from_download(url=MINES_ZIP):
                 g = gpd.read_file(src, layer=layer)
                 g.columns = [c if c == g.geometry.name else c.upper() for c in g.columns]
                 names = {}
-                for want in FIELDS:
-                    hit = [c for c in g.columns if c == want] or [c for c in g.columns if c == want[:10]]
+                for want, theirs in FIELDS.items():
+                    hit = [c for n in (want, theirs, want[:10], theirs[:10]) for c in g.columns if c == n]
                     if hit:
                         names[hit[0]] = want
                 seen.append((src.name, layer, list(g.columns)))
                 if set(names.values()) != set(FIELDS):
                     continue
                 g = g.rename(columns=names)
+                log("a row from the download:", {k: g[k].iloc[0] for k in FIELDS})
+                # permit numbers come as 11422, "11422" or "70-011422"
+                g["MINE_PERMIT_NUMBER"] = pd.to_numeric(g.MINE_PERMIT_NUMBER.astype(str).str.extract(r"(\d+)(?:\.0)?\s*$")[0], errors="coerce")
+                for c in ("PERMIT_ACREAGE", "PERMIT_DEPTH"):
+                    g[c] = pd.to_numeric(g[c], errors="coerce")
                 p = g.geometry.to_crs(4326)
                 g["LATITUDE"], g["LONGITUDE"] = p.y, p.x
-                return pd.DataFrame(g[FIELDS + ["LATITUDE", "LONGITUDE"]])
+                return pd.DataFrame(g[list(FIELDS) + ["LATITUDE", "LONGITUDE"]])
         raise SystemExit(f"DNR's download has changed shape; layers and fields found: {seen}")
 
 

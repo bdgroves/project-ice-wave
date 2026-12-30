@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['tools/*.py', 'data/model/**', 'data/pbdb/**', 'data/lidar/**', 'outputs/lidar_*.png', '.github/workflows/icewave.yml']
+    paths: ['tools/*.py', 'tools/v5/*.py', 'data/model/**', 'data/pbdb/**', 'data/lidar/**', 'outputs/lidar_*.png', '.github/workflows/icewave.yml']
 
 permissions:
   contents: write
